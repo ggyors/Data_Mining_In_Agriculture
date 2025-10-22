@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="fr" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liste des fichiers &mdash; Documentation Fouille de données agriculture </title>
+      <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/sphinx_highlight.js"></script>
+        <script src="_static/translations.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Recherche" href="search.html" />
+    <link rel="prev" title="Fouille de données pour l’agriculture" href="README.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Fouille de données agriculture
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Rechercher docs" aria-label="Rechercher docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="README.html">Fouille de données pour l’agriculture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="README.html#guide-dutilisation">Guide d’utilisation</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Liste des fichiers</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#module-src.affichage">affichage.py</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#src.affichage.afficher_caracteristique"><code class="docutils literal notranslate"><span class="pre">afficher_caracteristique()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.affichage.afficher_legende_caracteristiques_bilan"><code class="docutils literal notranslate"><span class="pre">afficher_legende_caracteristiques_bilan()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.affichage.afficher_motif_central"><code class="docutils literal notranslate"><span class="pre">afficher_motif_central()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.affichage.modifier_cellule"><code class="docutils literal notranslate"><span class="pre">modifier_cellule()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.affichage.modifier_cellule_pour_csv"><code class="docutils literal notranslate"><span class="pre">modifier_cellule_pour_csv()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#module-src.affichage_motifs">affichage_motifs.py</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#src.affichage_motifs.afficher_resultat_motifs"><code class="docutils literal notranslate"><span class="pre">afficher_resultat_motifs()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#module-src.affichage_sources">affichage_sources.py</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#src.affichage_sources.afficher_resultat_sources"><code class="docutils literal notranslate"><span class="pre">afficher_resultat_sources()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#module-src.divers">divers.py</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#src.divers.fin"><code class="docutils literal notranslate"><span class="pre">fin()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.divers.init_excel"><code class="docutils literal notranslate"><span class="pre">init_excel()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.divers.item_set_mining_sur_mots"><code class="docutils literal notranslate"><span class="pre">item_set_mining_sur_mots()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.divers.verifier_valeurs_parametres"><code class="docutils literal notranslate"><span class="pre">verifier_valeurs_parametres()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#module-src.outils">outils.py</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#src.outils.ajouter_element_dict_compteur"><code class="docutils literal notranslate"><span class="pre">ajouter_element_dict_compteur()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.outils.ajouter_mot_dict_compteur"><code class="docutils literal notranslate"><span class="pre">ajouter_mot_dict_compteur()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.outils.ajouter_mot_tab"><code class="docutils literal notranslate"><span class="pre">ajouter_mot_tab()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.outils.color_to_hexa"><code class="docutils literal notranslate"><span class="pre">color_to_hexa()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.outils.combine_hex_values"><code class="docutils literal notranslate"><span class="pre">combine_hex_values()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.outils.conversion_string_bool"><code class="docutils literal notranslate"><span class="pre">conversion_string_bool()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.outils.dict_to_tab"><code class="docutils literal notranslate"><span class="pre">dict_to_tab()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.outils.hexa_to_color"><code class="docutils literal notranslate"><span class="pre">hexa_to_color()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.outils.max_dict_compteur_confiance"><code class="docutils literal notranslate"><span class="pre">max_dict_compteur_confiance()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.outils.top_3_dict_compteur"><code class="docutils literal notranslate"><span class="pre">top_3_dict_compteur()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.outils.transformer_en_motif_unitaire"><code class="docutils literal notranslate"><span class="pre">transformer_en_motif_unitaire()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.outils.trouver_valeurs_distinctes"><code class="docutils literal notranslate"><span class="pre">trouver_valeurs_distinctes()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#module-src.structures">structures.py</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#src.structures.creer_dict_distances"><code class="docutils literal notranslate"><span class="pre">creer_dict_distances()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.structures.creer_dict_motif"><code class="docutils literal notranslate"><span class="pre">creer_dict_motif()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.structures.creer_items_couleur"><code class="docutils literal notranslate"><span class="pre">creer_items_couleur()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.structures.creer_liste_itemsets"><code class="docutils literal notranslate"><span class="pre">creer_liste_itemsets()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.structures.creer_set_num_lignes_culture_actuelle"><code class="docutils literal notranslate"><span class="pre">creer_set_num_lignes_culture_actuelle()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.structures.creer_tab_binaire_itineraire"><code class="docutils literal notranslate"><span class="pre">creer_tab_binaire_itineraire()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.structures.creer_tab_caracteristique"><code class="docutils literal notranslate"><span class="pre">creer_tab_caracteristique()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.structures.creer_tab_caracteristique_systeme_agricole"><code class="docutils literal notranslate"><span class="pre">creer_tab_caracteristique_systeme_agricole()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.structures.creer_tab_couleurs_et_plus"><code class="docutils literal notranslate"><span class="pre">creer_tab_couleurs_et_plus()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#module-src.traitement_motifs">traitement_motifs.py</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#src.traitement_motifs.traiter_motifs"><code class="docutils literal notranslate"><span class="pre">traiter_motifs()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#module-src.traitement_sources">traitement_sources.py</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#src.traitement_sources.traiter_sources"><code class="docutils literal notranslate"><span class="pre">traiter_sources()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Fouille de données agriculture</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Liste des fichiers</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/src.rst.txt" rel="nofollow"> Afficher la source de la page</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="liste-des-fichiers">
+<h1>Liste des fichiers<a class="headerlink" href="#liste-des-fichiers" title="Lien permanent vers cette rubrique"></a></h1>
+<section id="module-src.affichage">
+<span id="affichage-py"></span><h2>affichage.py<a class="headerlink" href="#module-src.affichage" title="Lien permanent vers cette rubrique"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="src.affichage.afficher_caracteristique">
+<span class="sig-prename descclassname"><span class="pre">src.affichage.</span></span><span class="sig-name descname"><span class="pre">afficher_caracteristique</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tab_caracteristiques</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">numerateur</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">denominateur</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ligne_debut_cluster_csv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mettre_en_gras</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#src.affichage.afficher_caracteristique" title="Lien permanent vers cette définition"></a></dt>
+<dd><p>Cette fonction permet d’afficher la ou les caractéristiques présentes dans tab_caractéristiques dans la feuille de sortie.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>tab_caracteristiques</strong> (<em>list</em>) – Un tableau de caractéristiques</p></li>
+<li><p><strong>x</strong> (<em>int</em>) – La ligne d’écriture</p></li>
+<li><p><strong>y</strong> (<em>int</em>) – La colonne d’écriture</p></li>
+<li><p><strong>numerateur</strong> (<em>int</em>) – Le numérateur de la confiance</p></li>
+<li><p><strong>denominateur</strong> (<em>int</em>) – Le dénominateur de la confiance</p></li>
+<li><p><strong>ligne_debut_cluster_csv</strong> (<em>int</em>) – Si ligne_debut_cluster_csv est différent de 0, alors cela signifie qu’on est dans</p></li>
+<li><p><strong>Sinon</strong> (<em>le cas où on veut écrire le motif bilan à cette ligne.</em>) – </p></li>
+<li><p><strong>csv</strong> (<em>on écrit à la ligne actuelle du fichier</em>) – </p></li>
+<li><p><strong>mettre_en_gras</strong> (<em>bool</em>) – Un booléen qui indique si on désire mettre en gras</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.affichage.afficher_legende_caracteristiques_bilan">
+<span class="sig-prename descclassname"><span class="pre">src.affichage.</span></span><span class="sig-name descname"><span class="pre">afficher_legende_caracteristiques_bilan</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ligne</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#src.affichage.afficher_legende_caracteristiques_bilan" title="Lien permanent vers cette définition"></a></dt>
+<dd><p>Cette fonction permet d’afficher la légende pour les caractéristiques bilan des clusters juste au-dessus des clusters.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ligne</strong> (<em>int</em>) – La ligne d’écriture (2 lignes au-dessus de la première ligne du cluster)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.affichage.afficher_motif_central">
+<span class="sig-prename descclassname"><span class="pre">src.affichage.</span></span><span class="sig-name descname"><span class="pre">afficher_motif_central</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ligne_actuelle</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_cluster</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coordonnees_des_centres</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cluster_boucle</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#src.affichage.afficher_motif_central" title="Lien permanent vers cette définition"></a></dt>
+<dd><p>Cette fonction permet d’afficher Le deux premières lignes de chaque cluster. (Cluster x et motif central).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ligne_actuelle</strong> (<em>int</em>) – La ligne actuelle du fichier excel de sortie, c’est la ligne avec écrit « Cluster x »</p></li>
+<li><p><strong>num_cluster</strong> (<em>int</em>) – Le numéro du cluster actuel</p></li>
+<li><p><strong>coordonnees_des_centres</strong> (<em>list</em>) – La liste des coordonnées des centres des clusters</p></li>
+<li><p><strong>cluster_boucle</strong> (<em>int</em>) – Le numéro du cluster en cours de traitement</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.affichage.modifier_cellule">
+<span class="sig-prename descclassname"><span class="pre">src.affichage.</span></span><span class="sig-name descname"><span class="pre">modifier_cellule</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">valeur</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">couleur</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">aligner_au_centre</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mettre_en_gras</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mettre_en_italique</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">aligner_a_droite</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grosse_bordure</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#src.affichage.modifier_cellule" title="Lien permanent vers cette définition"></a></dt>
+<dd><p>Cette fonction permet de modifier une cellule dans le fichier excel de sortie</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<em>int</em>) – La ligne où on veut écrire</p></li>
+<li><p><strong>y</strong> (<em>int</em>) – La colonne où on désire écrire</p></li>
+<li><p><strong>valeur</strong> (<em>str</em>) – La valeur à écrire</p></li>
+<li><p><strong>couleur</strong> (<em>str</em>) – La couleur de la cellule</p></li>
+<li><p><strong>aligner_au_centre</strong> (<em>bool</em>) – Un booléen qui indique si on désire appliquer l’alignement</p></li>
+<li><p><strong>mettre_en_gras</strong> (<em>bool</em>) – Un booléen qui indique si on désire mettre en gras</p></li>
+<li><p><strong>mettre_en_italique</strong> (<em>bool</em>) – Un booléen qui indique si on désire mettre en italique</p></li>
+<li><p><strong>aligner_a_droite</strong> (<em>bool</em>) – Un booléen qui indique si on désire aligner à droite</p></li>
+<li><p><strong>grosse_bordure</strong> (<em>bool</em>) – Un booléen qui indique si on désire une grosse bordure</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.affichage.modifier_cellule_pour_csv">
+<span class="sig-prename descclassname"><span class="pre">src.affichage.</span></span><span class="sig-name descname"><span class="pre">modifier_cellule_pour_csv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">valeur</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#src.affichage.modifier_cellule_pour_csv" title="Lien permanent vers cette définition"></a></dt>
+<dd><p>Cette fonction permet de modifier une cellule dans le fichier csv de sortie</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<em>int</em>) – La ligne où on veut écrire</p></li>
+<li><p><strong>y</strong> (<em>int</em>) – La colonne où on désire écrire</p></li>
+<li><p><strong>valeur</strong> (<em>str</em>) – La valeur à écrire</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-src.affichage_motifs">
+<span id="affichage-motifs-py"></span><h2>affichage_motifs.py<a class="headerlink" href="#module-src.affichage_motifs" title="Lien permanent vers cette rubrique"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="src.affichage_motifs.afficher_resultat_motifs">
+<span class="sig-prename descclassname"><span class="pre">src.affichage_motifs.</span></span><span class="sig-name descname"><span class="pre">afficher_resultat_motifs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ligne_actuelle</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index_tries</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">patterns</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nombre_de_lignes_cluster</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_cluster</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nom_culture</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#src.affichage_motifs.afficher_resultat_motifs" title="Lien permanent vers cette définition"></a></dt>
+<dd><p>Cette fonction affiche le résultat pour un cluster dans la partie sur les motifs dans la feuille de sortie.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ligne_actuelle</strong> (<em>int</em>) – La ligne où on doit écrire</p></li>
+<li><p><strong>index_tries</strong> (<em>list</em>) – Le tableau contenant les index de patterns dans le bon ordre</p></li>
+<li><p><strong>patterns</strong> (<em>DataFrame</em>) – Le tableau contenant les itemsets</p></li>
+<li><p><strong>nombre_de_lignes_cluster</strong> (<em>int</em>) – Le nombre de lignes du cluster actuel</p></li>
+<li><p><strong>num_cluster</strong> (<em>int</em>) – Le numéro du cluster actuel</p></li>
+<li><p><strong>nom_culture</strong> (<em>str</em>) – Le nom de la culture actuelle</p></li>
+</ul>
+</dd>
+<dt class="field-even">Renvoie<span class="colon">:</span></dt>
+<dd class="field-even"><p>La ligne vide après la dernière ligne du dernier cluster</p>
+</dd>
+<dt class="field-odd">Type renvoyé<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-src.affichage_sources">
+<span id="affichage-sources-py"></span><h2>affichage_sources.py<a class="headerlink" href="#module-src.affichage_sources" title="Lien permanent vers cette rubrique"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="src.affichage_sources.afficher_resultat_sources">
+<span class="sig-prename descclassname"><span class="pre">src.affichage_sources.</span></span><span class="sig-name descname"><span class="pre">afficher_resultat_sources</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ligne_actuelle</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lignes_triees</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nombre_de_lignes_cluster</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nom_culture</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#src.affichage_sources.afficher_resultat_sources" title="Lien permanent vers cette définition"></a></dt>
+<dd><p>Cette fonction affiche le résultat pour les sources dans la feuille de sortie, pour un cluster donné.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ligne_actuelle</strong> (<em>int</em>) – La ligne où on doit écrire</p></li>
+<li><p><strong>lignes_triees</strong> (<em>list</em>) – Le tableau contenant les numéros des lignes dans le bon ordre</p></li>
+<li><p><strong>nombre_de_lignes_cluster</strong> (<em>int</em>) – Le nombre de lignes dans le cluster</p></li>
+<li><p><strong>nom_culture</strong> (<em>str</em>) – Le nom de la culture</p></li>
+</ul>
+</dd>
+<dt class="field-even">Renvoie<span class="colon">:</span></dt>
+<dd class="field-even"><p>La ligne vide après la dernière ligne du dernier cluster</p>
+</dd>
+<dt class="field-odd">Type renvoyé<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-src.divers">
+<span id="divers-py"></span><h2>divers.py<a class="headerlink" href="#module-src.divers" title="Lien permanent vers cette rubrique"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="src.divers.fin">
+<span class="sig-prename descclassname"><span class="pre">src.divers.</span></span><span class="sig-name descname"><span class="pre">fin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">workbook_out</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">workbook_cluster</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#src.divers.fin" title="Lien permanent vers cette définition"></a></dt>
+<dd><p>Cette fonction permet d’enregistrer le fichier de sortie et d’imprimer le temps d’exécution.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>workbook_out</strong> (<em>openpyxl.workbook</em>) – Le fichier excel de sortie</p></li>
+<li><p><strong>workbook_cluster</strong> (<em>openpyxl.workbook</em>) – Le fichier excel des clusters</p></li>
+<li><p><strong>start</strong> (<em>float</em>) – Le temps de début d’exécution</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.divers.init_excel">
+<span class="sig-prename descclassname"><span class="pre">src.divers.</span></span><span class="sig-name descname"><span class="pre">init_excel</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#src.divers.init_excel" title="Lien permanent vers cette définition"></a></dt>
+<dd><p>Cette fonction permet de modifier une feuille Excel de façon à afficher clairement les mois et les semaines.
+La fonction ne sauvegarde pas le fichier excel de sortie.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.divers.item_set_mining_sur_mots">
+<span class="sig-prename descclassname"><span class="pre">src.divers.</span></span><span class="sig-name descname"><span class="pre">item_set_mining_sur_mots</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mots_input</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nombre_lignes</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#src.divers.item_set_mining_sur_mots" title="Lien permanent vers cette définition"></a></dt>
+<dd><p>Cette fonction permet de déterminer les trois patterns les plus fréquents dans un ensemble de phrases.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mots_input</strong> (<em>list</em>) – Un tableau de tableaux de mots</p></li>
+<li><p><strong>nombre_lignes</strong> (<em>int</em>) – Le nombre de sources du motif</p></li>
+</ul>
+</dd>
+<dt class="field-even">Renvoie<span class="colon">:</span></dt>
+<dd class="field-even"><p>Un tableau de tableaux de la forme : [chaine de caractère à afficher, confiance]</p>
+</dd>
+<dt class="field-odd">Type renvoyé<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.divers.verifier_valeurs_parametres">
+<span class="sig-prename descclassname"><span class="pre">src.divers.</span></span><span class="sig-name descname"><span class="pre">verifier_valeurs_parametres</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#src.divers.verifier_valeurs_parametres" title="Lien permanent vers cette définition"></a></dt>
+<dd><p>Cette fonction vérifie la valeur des paramètres.
+Si quelque chose ne va pas, un message d’erreur s’affiche et le programme s’arrête.</p>
+</dd></dl>
+
+</section>
+<section id="module-src.outils">
+<span id="outils-py"></span><h2>outils.py<a class="headerlink" href="#module-src.outils" title="Lien permanent vers cette rubrique"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="src.outils.ajouter_element_dict_compteur">
+<span class="sig-prename descclassname"><span class="pre">src.outils.</span></span><span class="sig-name descname"><span class="pre">ajouter_element_dict_compteur</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dictionnaire</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">element</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#src.outils.ajouter_element_dict_compteur" title="Lien permanent vers cette définition"></a></dt>
+<dd><p>Cette fonction permet d’ajouter un element à un dictionnaire compteur.
+Le dictionnaire a pour but de compter le nombre d’occurences de chaque element.
+La fonction gère les cas où element vaut None et les cas où element est une liste.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dictionnaire</strong> (<em>dict</em>) – Le dictionnaire compteur</p></li>
+<li><p><strong>element</strong> (<em>str</em>) – L’élément à rajouter</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.outils.ajouter_mot_dict_compteur">
+<span class="sig-prename descclassname"><span class="pre">src.outils.</span></span><span class="sig-name descname"><span class="pre">ajouter_mot_dict_compteur</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dict_mots</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mot</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#src.outils.ajouter_mot_dict_compteur" title="Lien permanent vers cette définition"></a></dt>
+<dd><p>Cette fonction permet d’ajouter un mot à un dictionnaire compteur.
+On vérifie que ce mot est intéressant et bien formé.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dict_mots</strong> (<em>dict</em>) – Le dictionnaire compteur des mots</p></li>
+<li><p><strong>mot</strong> (<em>str</em>) – Le mot à ajouter</p></li>
+</ul>
+</dd>
+<dt class="field-even">Renvoie<span class="colon">:</span></dt>
+<dd class="field-even"><p>Le dictionnaire compteur des mots</p>
+</dd>
+<dt class="field-odd">Type renvoyé<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.outils.ajouter_mot_tab">
+<span class="sig-prename descclassname"><span class="pre">src.outils.</span></span><span class="sig-name descname"><span class="pre">ajouter_mot_tab</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tab_mots</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mot</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#src.outils.ajouter_mot_tab" title="Lien permanent vers cette définition"></a></dt>
+<dd><p>Cette fonction permet d’ajouter un mot à un tableau de mots.
+On vérifie que ce mot est intéressant et bien formé.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>tab_mots</strong> (<em>list</em>) – Le tableau de mots</p></li>
+<li><p><strong>mot</strong> (<em>str</em>) – Le mot à ajouter</p></li>
+</ul>
+</dd>
+<dt class="field-even">Renvoie<span class="colon">:</span></dt>
+<dd class="field-even"><p>Le tableau de mots</p>
+</dd>
+<dt class="field-odd">Type renvoyé<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.outils.color_to_hexa">
+<span class="sig-prename descclassname"><span class="pre">src.outils.</span></span><span class="sig-name descname"><span class="pre">color_to_hexa</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">color</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#src.outils.color_to_hexa" title="Lien permanent vers cette définition"></a></dt>
+<dd><p>Cette fonction transforme une couleur d’openpyxl en équivalent hexadécimal.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>color</strong> (<em>str</em>) – La couleur d’openpyxl</p>
+</dd>
+<dt class="field-even">Renvoie<span class="colon">:</span></dt>
+<dd class="field-even"><p>La couleur hexadécimale</p>
+</dd>
+<dt class="field-odd">Type renvoyé<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.outils.combine_hex_values">
+<span class="sig-prename descclassname"><span class="pre">src.outils.</span></span><span class="sig-name descname"><span class="pre">combine_hex_values</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">d</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#src.outils.combine_hex_values" title="Lien permanent vers cette définition"></a></dt>
+<dd><p>Cette fonction prend en entrée un dictionnaire de la forme {couleur : coefficient}.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>d</strong> (<em>dict</em>) – Le dictionnaire à utiliser</p>
+</dd>
+<dt class="field-even">Renvoie<span class="colon">:</span></dt>
+<dd class="field-even"><p>La couleur moyenne pondérée par les coefficients</p>
+</dd>
+<dt class="field-odd">Type renvoyé<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.outils.conversion_string_bool">
+<span class="sig-prename descclassname"><span class="pre">src.outils.</span></span><span class="sig-name descname"><span class="pre">conversion_string_bool</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">string</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#src.outils.conversion_string_bool" title="Lien permanent vers cette définition"></a></dt>
+<dd><p>Cette fonction convertit une chaîne de caractères en booléen</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>string</strong> (<em>str</em>) – La chaîne de caractères à convertir</p>
+</dd>
+<dt class="field-even">Renvoie<span class="colon">:</span></dt>
+<dd class="field-even"><p>True si string vaut « True », False sinon</p>
+</dd>
+<dt class="field-odd">Type renvoyé<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.outils.dict_to_tab">
+<span class="sig-prename descclassname"><span class="pre">src.outils.</span></span><span class="sig-name descname"><span class="pre">dict_to_tab</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dictionnaire</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tableau</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#src.outils.dict_to_tab" title="Lien permanent vers cette définition"></a></dt>
+<dd><p>Cette fonction permet de remplir le tableau un tableau d’index à partir d’un dictionnaire trié correspondant à un cluster.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dictionnaire</strong> (<em>dict</em>) – Le dictionnaire trié à utiliser</p></li>
+<li><p><strong>tableau</strong> (<em>list</em>) – Le tableau à remplir</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.outils.hexa_to_color">
+<span class="sig-prename descclassname"><span class="pre">src.outils.</span></span><span class="sig-name descname"><span class="pre">hexa_to_color</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">hexa</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#src.outils.hexa_to_color" title="Lien permanent vers cette définition"></a></dt>
+<dd><p>Cette fonction transforme une couleur hexadécimale en équivalent openpyxl.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>hexa</strong> (<em>str</em>) – La couleur hexadécimale</p>
+</dd>
+<dt class="field-even">Renvoie<span class="colon">:</span></dt>
+<dd class="field-even"><p>La couleur d’openpyxl</p>
+</dd>
+<dt class="field-odd">Type renvoyé<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.outils.max_dict_compteur_confiance">
+<span class="sig-prename descclassname"><span class="pre">src.outils.</span></span><span class="sig-name descname"><span class="pre">max_dict_compteur_confiance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dictionnaire</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#src.outils.max_dict_compteur_confiance" title="Lien permanent vers cette définition"></a></dt>
+<dd><p>Cette fonction sert à trouver l’élément (ou les éléments) le plus présent dans un dictionnaire et la confiance correspondante.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>dictionnaire</strong> (<em>dict</em>) – Le dictionnaire à utiliser de la forme {element : nombre d’occurences}</p>
+</dd>
+<dt class="field-even">Renvoie<span class="colon">:</span></dt>
+<dd class="field-even"><p>Un tableau de la forme [[elements], confiance]</p>
+</dd>
+<dt class="field-odd">Type renvoyé<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.outils.top_3_dict_compteur">
+<span class="sig-prename descclassname"><span class="pre">src.outils.</span></span><span class="sig-name descname"><span class="pre">top_3_dict_compteur</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dictionnaire</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nombre_lignes</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#src.outils.top_3_dict_compteur" title="Lien permanent vers cette définition"></a></dt>
+<dd><p>Cette fonction sert à trouver les 3 suites d’éléments les plus présents dans un dictionnaire et la confiance correspondante.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dictionnaire</strong> (<em>dict</em>) – Le dictionnaire à utiliser</p></li>
+<li><p><strong>nombre_lignes</strong> (<em>int</em>) – Le nombre total de lignes pour le calcul de la confiance</p></li>
+</ul>
+</dd>
+<dt class="field-even">Renvoie<span class="colon">:</span></dt>
+<dd class="field-even"><p>Un tableau de la forme [[[elements_1], confiance], …]</p>
+</dd>
+<dt class="field-odd">Type renvoyé<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.outils.transformer_en_motif_unitaire">
+<span class="sig-prename descclassname"><span class="pre">src.outils.</span></span><span class="sig-name descname"><span class="pre">transformer_en_motif_unitaire</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">clusters</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#src.outils.transformer_en_motif_unitaire" title="Lien permanent vers cette définition"></a></dt>
+<dd><p>Cette fonction transforme un tableau de clusters de n dimensions remplit de float allant de 0 à 1 en un tableau de
+clusters de n dimensions remplit d’entier valant 0 ou 1. (x &gt; 0.5 =&gt; 1, x &lt; 0.5 =&gt; 0)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>clusters</strong> (<em>list</em>) – Le tableau de clusters de n dimensions remplit de float allant de 0 à 1</p>
+</dd>
+<dt class="field-even">Renvoie<span class="colon">:</span></dt>
+<dd class="field-even"><p>Le tableau de clusters de n dimensions remplit d’entier valant 0 ou 1</p>
+</dd>
+<dt class="field-odd">Type renvoyé<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.outils.trouver_valeurs_distinctes">
+<span class="sig-prename descclassname"><span class="pre">src.outils.</span></span><span class="sig-name descname"><span class="pre">trouver_valeurs_distinctes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tab</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">saison</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#src.outils.trouver_valeurs_distinctes" title="Lien permanent vers cette définition"></a></dt>
+<dd><p>Cette fonction permet de savoir combien il y a de valeurs distinctes dans un tableau (None ne compte pas).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>tab</strong> (<em>list</em>) – Le tableau à utiliser</p></li>
+<li><p><strong>saison</strong> (<em>bool</em>) – Indique si on traite les saisons et que l’on doit donc les séparer</p></li>
+</ul>
+</dd>
+<dt class="field-even">Renvoie<span class="colon">:</span></dt>
+<dd class="field-even"><p>Un tableau de la forme [nombre de valeurs distinctes, tableau des valeurs distinctes]</p>
+</dd>
+<dt class="field-odd">Type renvoyé<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-src.structures">
+<span id="structures-py"></span><h2>structures.py<a class="headerlink" href="#module-src.structures" title="Lien permanent vers cette rubrique"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="src.structures.creer_dict_distances">
+<span class="sig-prename descclassname"><span class="pre">src.structures.</span></span><span class="sig-name descname"><span class="pre">creer_dict_distances</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_cluster</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_sortie_acp</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kmeans</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#src.structures.creer_dict_distances" title="Lien permanent vers cette définition"></a></dt>
+<dd><p>Cette fonction permet de créer dict_distance.
+Format du dictionnaire : Clé = numéro de ligne, valeur = distance par rapport au centre du cluster.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>num_cluster</strong> (<em>int</em>) – Le numéro du cluster</p></li>
+<li><p><strong>data_sortie_acp</strong> (<em>numpy.ndarray</em>) – Les données de sortie de l’ACP</p></li>
+<li><p><strong>kmeans</strong> (<em>sklearn.cluster.k_means</em>) – Le kmeans</p></li>
+</ul>
+</dd>
+<dt class="field-even">Renvoie<span class="colon">:</span></dt>
+<dd class="field-even"><p>Le dictionnaire des distances</p>
+</dd>
+<dt class="field-odd">Type renvoyé<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.structures.creer_dict_motif">
+<span class="sig-prename descclassname"><span class="pre">src.structures.</span></span><span class="sig-name descname"><span class="pre">creer_dict_motif</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tab_items</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#src.structures.creer_dict_motif" title="Lien permanent vers cette définition"></a></dt>
+<dd><p>Cette fonction permet de créer dictionnaire_semaines_et_actions.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>tab_items</strong> (<em>list</em>) – Tableau contenant l’itemset à afficher sur la ligne actuelle. (exemple : [“s23”, “c23”, “c37”, “37”, “c38”])</p>
+</dd>
+<dt class="field-even">Renvoie<span class="colon">:</span></dt>
+<dd class="field-even"><p>Dictionnaire contenant les semaines et les actions associées</p>
+</dd>
+<dt class="field-odd">Type renvoyé<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.structures.creer_items_couleur">
+<span class="sig-prename descclassname"><span class="pre">src.structures.</span></span><span class="sig-name descname"><span class="pre">creer_items_couleur</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">couleur</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">semaine</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#src.structures.creer_items_couleur" title="Lien permanent vers cette définition"></a></dt>
+<dd><p>Cette fonction permet de créer un item s’il y a une couleur en fonction de la semaine.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>couleur</strong> (<em>str</em>) – La couleur de l’item</p></li>
+<li><p><strong>semaine</strong> (<em>str</em>) – La semaine de l’item</p></li>
+</ul>
+</dd>
+<dt class="field-even">Renvoie<span class="colon">:</span></dt>
+<dd class="field-even"><p>Le tableau contenant les items correspondants</p>
+</dd>
+<dt class="field-odd">Type renvoyé<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.structures.creer_liste_itemsets">
+<span class="sig-prename descclassname"><span class="pre">src.structures.</span></span><span class="sig-name descname"><span class="pre">creer_liste_itemsets</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#src.structures.creer_liste_itemsets" title="Lien permanent vers cette définition"></a></dt>
+<dd><p>Cette fonction permet de créer le tableau liste_itemsets qui contient tous les itemsets de la culture.
+Format de liste_itemsets : [[s23, s24, s25], [c2, c3], [p50]] (exemple)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Renvoie<span class="colon">:</span></dt>
+<dd class="field-odd"><p>La liste des itemsets</p>
+</dd>
+<dt class="field-even">Type renvoyé<span class="colon">:</span></dt>
+<dd class="field-even"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.structures.creer_set_num_lignes_culture_actuelle">
+<span class="sig-prename descclassname"><span class="pre">src.structures.</span></span><span class="sig-name descname"><span class="pre">creer_set_num_lignes_culture_actuelle</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#src.structures.creer_set_num_lignes_culture_actuelle" title="Lien permanent vers cette définition"></a></dt>
+<dd><p>Cette fonction crée un tableau qui contient tous les numéros de lignes de la culture actuelle.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Renvoie<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Le tableau contenant les numéros de lignes de la culture actuelle</p>
+</dd>
+<dt class="field-even">Type renvoyé<span class="colon">:</span></dt>
+<dd class="field-even"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.structures.creer_tab_binaire_itineraire">
+<span class="sig-prename descclassname"><span class="pre">src.structures.</span></span><span class="sig-name descname"><span class="pre">creer_tab_binaire_itineraire</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#src.structures.creer_tab_binaire_itineraire" title="Lien permanent vers cette définition"></a></dt>
+<dd><p>Cette fonction permet de créer tab_binaire_itineraire en utilisant tab_couleurs_itineraires et dictionnaire_coordonnees_plus.
+tab_binaire_itineraires est composé de cette façon : (0 = non, 1 = oui)
+De 0 à 52, semer.
+De 53 à 104, planter.
+De 105 à 156, cueillir.
+De 157 à 208, cueillir l’année d’après.
+Chaque tableau dans donnees_culture_binaire correspond à une source de données (une ligne dans le fichier excel).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Renvoie<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Le tableau binaire de l’itinéraire*</p>
+</dd>
+<dt class="field-even">Type renvoyé<span class="colon">:</span></dt>
+<dd class="field-even"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.structures.creer_tab_caracteristique">
+<span class="sig-prename descclassname"><span class="pre">src.structures.</span></span><span class="sig-name descname"><span class="pre">creer_tab_caracteristique</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">colonne_correspondante</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#src.structures.creer_tab_caracteristique" title="Lien permanent vers cette définition"></a></dt>
+<dd><p>Cette fonction permet de remplir un tableau de caractéristiques pour une culture.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>colonne_correspondante</strong> (<em>int</em>) – La colonne dans excel_in qui correspond à la caractéristique</p>
+</dd>
+<dt class="field-even">Renvoie<span class="colon">:</span></dt>
+<dd class="field-even"><p>Le tableau de caractéristiques</p>
+</dd>
+<dt class="field-odd">Type renvoyé<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.structures.creer_tab_caracteristique_systeme_agricole">
+<span class="sig-prename descclassname"><span class="pre">src.structures.</span></span><span class="sig-name descname"><span class="pre">creer_tab_caracteristique_systeme_agricole</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">colonne_correspondante</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#src.structures.creer_tab_caracteristique_systeme_agricole" title="Lien permanent vers cette définition"></a></dt>
+<dd><p>Cette fonction permet de remplir un tableau de caractéristiques pour une culture.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>colonne_correspondante</strong> (<em>int</em>) – La colonne dans excel_in qui correspond à la caractéristique</p>
+</dd>
+<dt class="field-even">Renvoie<span class="colon">:</span></dt>
+<dd class="field-even"><p>Le tableau de caractéristiques</p>
+</dd>
+<dt class="field-odd">Type renvoyé<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.structures.creer_tab_couleurs_et_plus">
+<span class="sig-prename descclassname"><span class="pre">src.structures.</span></span><span class="sig-name descname"><span class="pre">creer_tab_couleurs_et_plus</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#src.structures.creer_tab_couleurs_et_plus" title="Lien permanent vers cette définition"></a></dt>
+<dd><p>Cette fonction remplit tab_couleurs_itineraire et dictionnaire_coordonnees_plus.
+Format de tab_couleurs_itineraires : [[couleurs de la premiere ligne, [num des colonnes avec un +], …]
+S’il y a un + dans la ligne, on ajoute le numéro de la ligne dans le tableau présent dans la case numéro 52.</p>
+</dd></dl>
+
+</section>
+<section id="module-src.traitement_motifs">
+<span id="traitement-motifs-py"></span><h2>traitement_motifs.py<a class="headerlink" href="#module-src.traitement_motifs" title="Lien permanent vers cette rubrique"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="src.traitement_motifs.traiter_motifs">
+<span class="sig-prename descclassname"><span class="pre">src.traitement_motifs.</span></span><span class="sig-name descname"><span class="pre">traiter_motifs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ligne_actuelle</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nom_culture</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#src.traitement_motifs.traiter_motifs" title="Lien permanent vers cette définition"></a></dt>
+<dd><p>Cette fonction cherche les items-sets fréquents associés à une culture et les affiche dans un fichier excel.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ligne_actuelle</strong> (<em>int</em>) – La première ligne à laquelle on désire écrire les résultats</p></li>
+<li><p><strong>nom_culture</strong> (<em>str</em>) – Le nom de la culture actuelle</p></li>
+</ul>
+</dd>
+<dt class="field-even">Renvoie<span class="colon">:</span></dt>
+<dd class="field-even"><p>Le numéro de la dernière ligne d’écriture</p>
+</dd>
+<dt class="field-odd">Type renvoyé<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-src.traitement_sources">
+<span id="traitement-sources-py"></span><h2>traitement_sources.py<a class="headerlink" href="#module-src.traitement_sources" title="Lien permanent vers cette rubrique"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="src.traitement_sources.traiter_sources">
+<span class="sig-prename descclassname"><span class="pre">src.traitement_sources.</span></span><span class="sig-name descname"><span class="pre">traiter_sources</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nom_culture</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#src.traitement_sources.traiter_sources" title="Lien permanent vers cette définition"></a></dt>
+<dd><p>Cette fonction affiche les lignes correspondant à une culture donnée dans un fichier excel.
+Ces lignes sont regroupées par cluster, dans l’ordre du document.
+Attention, la fonction ne sauvegarde pas le fichier excel de sortie.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>nom_culture</strong> (<em>str</em>) – Le nom de la culture à traiter</p>
+</dd>
+<dt class="field-even">Renvoie<span class="colon">:</span></dt>
+<dd class="field-even"><p>Le numéro de la ligne courante</p>
+</dd>
+<dt class="field-odd">Type renvoyé<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
+        <a href="README.html" class="btn btn-neutral float-left" title="Fouille de données pour l’agriculture" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Valentin CHEREL, Minh VU, Gabriel GYORS, Nolhan DUMOULIN.</p>
+  </div>
+
+  Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thème</a>
+    fourni par <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

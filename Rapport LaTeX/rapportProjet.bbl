@@ -1,0 +1,28 @@
+\begin{thebibliography}{1}
+\expandafter\ifx\csname fonteauteurs\endcsname\relax
+\def\fonteauteurs{\scshape}\fi
+
+\bibitem{agrawal:hal-000}
+Rakesh \bgroup\fonteauteurs\bgroup Agrawal, \egroup\egroup{}
+Ramakrishnan  \bgroup\fonteauteurs\bgroup Srikant \egroup\egroup{} :
+\newblock {\em {Fast Algorithms for Mining Association Rules in Large Databases}}.
+ 1994.
+
+\bibitem{termier:hal-000}
+Alexandre \bgroup\fonteauteurs\bgroup Termier \egroup\egroup{} :
+\newblock {\em {Pattern mining rock: more, faster, better}}.
+ 2013.
+
+\bibitem{lloyd:hal-000}
+S. \bgroup\fonteauteurs\bgroup Lloyd \egroup\egroup{} :
+\newblock {\em {Least squares quantization in PCM}}.
+ 1982.
+
+\bibitem{pearson:hal-000}
+K. \bgroup\fonteauteurs\bgroup Pearson \egroup\egroup{} :
+\newblock {\em {On lines and planes of closest fit to systems of points in space}}.
+ 1901.
+
+
+
+\end{thebibliography}

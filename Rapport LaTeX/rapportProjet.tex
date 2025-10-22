@@ -1,0 +1,236 @@
+
+
+\documentclass[a4paper,11pt]{article}
+\usepackage[french]{babel}% Package Babel pour le texte en francais
+\usepackage{exptech}% Presentation similaire a celle de l'expose technique
+\usepackage{graphicx} % Pour les images
+\usepackage{floatrow} % Pour aligner les images
+\usepackage{enumitem} % Pour énumerer des items
+
+% Titre
+\title{\textbf{Fouille de données pour l’agriculture}}
+
+% Auteurs
+\author{ Valentin CHEREL, Nolhan DUMOULIN, Minh VU, Gabriel GYORS
+	\\ \\
+	Encadrants : Peggy Cellier, Alexandre Termier}
+
+\date{2022-2023}                    % Ne pas modifier
+
+\begin{document}
+
+
+
+  \maketitle % Placement du titre
+
+
+
+% Resume
+\begin{abstract}
+Ce projet a pour but d’aider l’entreprise Elzeard (\textit{https://elzeard.co}) à analyser des données d’itinéraires techniques agricoles à l’aide de méthodes d'analyse et de fouille de motifs, afin de déterminer le meilleur itinéraire technique pour une situation donnée.
+\end{abstract}
+
+\section*{Introduction}
+
+De nos jours, il est difficile de débuter dans l’agriculture pour diverses raisons. Une de ces raisons est la difficulté d’accéder à des informations fiables concernant les périodes de semis, de plantation et de récolte pour différentes cultures. Ces données sont appelées itinéraires techniques. Cela peut entraîner des erreurs coûteuses telles que le choix de plantes mal adaptées ou la plantation au mauvais moment, entraînant une baisse de rendements. Dans ce contexte, l’entreprise Elzeard a décidé d’essayer de réunir ces informations, afin de pouvoir rendre ces données utilisables pour les maraîchers et arboriculteurs. Pour chaque culture, plusieurs sources fournissent différents itinéraires techniques parfois contradictoires. Ces données sont parfois accompagnées d’informations complémentaires telles que le lieu géographique, la nature du sol, ou bien le mode d’agriculture associé à l’itinéraire technique.
+
+Notre rôle dans ce projet est donc d’utiliser ces données, parfois contradictoires, et de les analyser pour en tirer le plus d’informations possibles. Nous utiliserons pour cela la fouille de données, qui permet d’essayer de trouver des régularités, idéalement avec une caractérisation de ces régularités si les informations complémentaires sont disponibles.
+
+Dans un premier temps, nous verrons les outils d’exploration de données utilisés au cours du projet. Nous évoquerons ensuite la façon dont a été mise en œuvre notre solution au problème, et nous parlerons enfin de la recherche à facettes, une application concrète que l’on a souhaité aborder à la fin du projet.
+
+
+	
+\section{Outils d’explorations de données utilisés}
+
+\subsection{Les données à notre disposition}
+
+L’entreprise nous a transmis les itinéraires techniques rassemblés par une agronome dans un document au format Excel. Ces données ne sont pas sous une forme de “vraie” base de données, mais cela nous a permis de découvrir ce qui se fait réellement en entreprise, et c’était intéressant à utiliser. Ces données ont été collectées et mises en forme manuellement. Une autre chose intéressante sur ces données est que les itinéraires techniques sont sauvegardés sous forme de suites de cellules colorées, ce qui a rendu plus compliqué le traitement de ces données.
+
+\begin {figure}[H]
+  \includegraphics[width=\linewidth]{image_itineraire.png}
+  \caption{Capture d’écran montrant des exemples d’itinéraires techniques fournies par Elzeard}
+\end{figure}
+
+\vspace{5pt}
+Les données sont structurées de cette façon :
+\begin{description}
+  \item[Lignes :]
+  Chaque ligne correspond à un itinéraire technique provenant d’une source. Les lignes d’une même culture sont regroupées entre elles.
+  \item[Colonnes :]
+  Voilà les différentes colonnes que l’on peut trouver pour chaque ligne :
+  \begin{itemize}
+    \item Nom de la culture \textit{(Exemple : ail frais de plein champ)}
+    \item Nom de la source dont provient l’itinéraire technique \textit{(Exemple : wikilégumes)}
+    \item Intitulé de l’itinéraire technique \textit{(Exemple : saison pleine terre)}
+    \item Mode de culture \textit{(Exemple : sous abri)}
+    \item Région \textit{(Exemple : nord ouest)}
+    \item Saison \textit{(Exemple : automne)}
+    \item Système agricole \textit{(Exemple : bio)}
+    \item 52 colonnes correspondant à l’itinéraire technique en lui-même.
+  \end{itemize}
+\end{description}
+
+Les 52 dernières colonnes avec des cases colorées correspondants aux 52 semaines de l'année. Chaque couleur à une signification spéciale. Il peut aussi y avoir un + dans la case si la culture doit être récoltée l'année suivante.
+
+
+\begin {figure}[H]
+  \includegraphics[width=50mm]{image_legende.png}
+  \caption{Capture d’écran de la légende}
+\end{figure}
+
+Il y a aussi d’autres données présentes dans ce document, tel que le nom de la source et l’intitulé de l’itinéraire technique. Nous avons aussi eu l’occasion d’interagir avec l’entreprise afin de recevoir des données supplémentaires au niveau des modes de culture, régions, saisons et systèmes agricoles. Cela a permis d’affiner nos analyses.
+
+
+\subsection{Fouille de motifs}
+
+La première méthode utilisée est la fouille de motifs fréquents \cite{agrawal:hal-000}. Cette méthode consiste à trouver des motifs qui se répètent souvent au sein des données, de manière automatique. La fouille de motifs est utilisée dans de nombreux domaines, comme par exemple pour un supermarché qui souhaiterait savoir quels types de produits sont souvent achetés ensemble, afin de mieux cibler sa clientèle.
+
+Pour expliquer comment cela fonctionne en détail, nous allons tout d’abord introduire un peu de vocabulaire. Un élément simple est appelé un item. Dans notre cas, on peut par exemple dire que \verb|“cueillir_semaine_32”| est un item. Un itemset est un ensemble d’items. 
+
+\medskip
+\textbf{Exemple d’itemset :}
+\begin{verbatim}
+{  planter_semaine_12, 
+   planter_semaine_13,
+   cueillir_semaine_50  }
+\end{verbatim}
+
+\begin{description}
+  \item[Définitions :]
+  \item \underline{Support :}  Nombre de fois qu’un itemset apparaît dans les données. 
+  \item \underline{Itemset fréquent :} Un itemset est fréquent si son support est supérieur à minsup, une variable définie par l’utilisateur. 
+  \item \underline{Inclusion d’itemsets :} On dit qu’un itemset x est inclus dans un autre itemset y si tous les éléments de x sont présents dans y. 
+  \item \underline{Itemset fermé :} Un itemset est fermé si aucun des itemsets dans lesquels il est inclus n'a le même support que lui. 
+\end{description}
+
+La recherche d'itemsets fermés permet d'éviter d'obtenir des itemsets qui peuvent être déduits d’autres itemsets. On dispose alors de tous les itemsets vraiment “utiles”. Dans notre cas, nous avons décidé d’effectuer une fouille d’itemsets fréquents et fermés, à partir d’un support minimum défini par l’utilisateur, sur toutes les données du document. L’algorithme que nous avons utilisé est l’algorithme LCM \cite{termier:hal-000}, de la libraire Scikit-mine. 
+
+
+\subsection{Clustering}
+
+Une autre méthode que nous avons utilisée lors de ce projet est le clustering (ou regroupement de données en français). Dans le domaine de l'exploration des données, le clustering est un processus qui consiste à diviser un ensemble de points de données en groupes (également appelés clusters) de telle sorte que les points d'un même cluster soient plus similaires les uns aux autres que les points de clusters différents. Les algorithmes de clustering cherchent donc à minimiser la distance entre les points d’un même cluster, tout en maximisant la distance entre les points de clusters différents. En matière de clustering, chaque méthode a ses propres caractéristiques, et pour notre projet nous avons utilisé la méthode K-Means  \cite{lloyd:hal-000}, qui est simple et efficace. De plus, elle prend un seul paramètre, qui est le nombre de clusters attendus. Il y a donc un seul paramètre à optimiser.
+
+Nous avons utilisé la fouille de motifs et le clustering car ces techniques pourraient être utiles pour trouver des modèles ou des tendances dans les données concernant les semaines de l'année pendant lesquelles différents légumes peuvent être semés, plantés ou récoltés. En découvrant ces tendances, il peut être possible de trouver des sources qui donnent des résultats similaires et de les regrouper pour créer une représentation visuelle plus complète et plus utile des données pour le client.
+
+Pour pouvoir exploiter les données, il est nécessaire de les transformer en vecteurs binaires. On obtient alors des vecteurs de très grande dimension (plus de 200 dimensions). Il est donc impossible de visualiser ces vecteurs facilement, et les calculs avec ces vecteurs sont complexes. C’est la raison pour laquelle nous avons aussi utilisé un autre outil, l’ACP (Analyse en Composantes Principales) \cite{pearson:hal-000}, qui permet de réduire le nombre de dimensions de données en perdant le moins d’information possible sur les données : deux données proches l’une de l’autre dans l’espace de haute dimension seront proches l’une de l’autre dans l’espace de faible dimension, et idem pour les données éloignés les unes des autres. Cela permet ainsi de réduire les calculs sur les données et de pouvoir visualiser facilement ce qui se passe.
+
+
+\section{Mise en oeuvre}	
+
+\subsection{Outils utilisés}
+
+Au niveau des outils, nous avons décidé d’utiliser Python, car c’est un langage très bien adapté à la fouille et à l’analyse de données. Ce langage dispose de nombreuses librairies très utiles, comme Scikit-learn (\textit{https://scikit-learn.org/stable/}).  C’est une librairie de référence au niveau mondial dans le domaine du machine learning. Elle est maintenue par l’INRIA avec des contributions du monde entier. Au niveau de l’itemset mining, il y a aussi la libraire Scikit-mine (\textit{https://scikit-mine.github.io/scikit-mine/}), une librairie récente et en cours de développement qui reprend l’interface de Scikit-learn, mais pour le pattern mining. Nous avons utilisé ces librairies à de nombreuses reprises. Une librairie que nous avons aussi beaucoup utilisée est openpyxl (\textit{https://openpyxl.readthedocs.io/en/stable/}), qui permet d’effectuer de nombreuses actions sur des documents Excel. Nous ne pouvions pas transformer le document Excel fourni par l’entreprise directement en csv, car cela aurait pour conséquence de perdre les couleurs. On a donc utilisé cette librairie pour pouvoir lire les couleurs, et aussi pour pouvoir créer un document Excel et le modifier de façon très précise afin de satisfaire nos attentes.
+Nous aussi travaillé avec Git, qui nous a permis de travailler en équipe sur le projet. Nous avons utilisé HTML et Sphinx (\textit{https://www.sphinx-doc.org/en/master/}) afin de générer une documentation automatiquement pour l’ensemble du code Python. Sur la dernière partie du projet, nous avons utilisé HTML, JavaScript et CSS pour mettre en place une application web.
+
+\subsection{Organisation du document}
+
+Nous avons décidé de mettre en place un programme rendant un document Excel avec des données disposées de la même façon que dans le fichier de l’entreprise, afin de faciliter sa compréhension. Notre programme prend donc en entrée un fichier Excel et renvoie un autre fichier Excel. Ce fichier Excel contient les résultats de l’analyse des données. Chaque feuille (ou onglet) du document correspond à une des cultures. Une fenêtre graphique peut aussi s’afficher.
+
+\medskip
+Le résultat se sépare en deux parties : les sources et les motifs.
+\begin{itemize}
+\item Les sources : ce sont les données brutes du fichier Excel d’entrée, qui correspondent donc directement à des sources différentes. Elles sont regroupées en clusters. Chaque cluster contient des sources qui ont des valeurs similaires pour les différents paramètres (période de plantation, récolte, etc.). 
+\item Les motifs : ce sont les motifs fréquents qui ont été trouvés dans les données. On retrouve la même représentation en clusters que pour les sources.
+\end{itemize}
+Pour tous ces clusters des deux parties, on peut aussi choisir d’afficher un graphique qui représente les différents clusters dans un espace en 2 dimensions grâce à l’ACP.
+
+\begin {figure}[H]
+  \includegraphics[width=50mm]{image_graphique.png}
+  \caption{Capture d’écran de la fenêtre graphique}
+\end{figure}
+
+Dans ces deux parties, une ligne représentative du centre du cluster est affichée en haut de chaque cluster, afin de visualiser rapidement à quoi ressemblent ces données. Cette ligne est obtenue en créant l'itinéraire technique le plus proche du centroïde du cluster.
+
+\begin {figure}[H]
+  \includegraphics[width=\linewidth]{image_centre_cluster.jpg}
+  \caption{Extrait du document Excel de sortie}
+\end{figure}
+
+\subsection{Étapes mises en places pour obtenir les données}
+
+De manière plus technique, voilà comment le programme fonctionne, que ce soit pour la partie source ou pour la partie motif :
+
+\begin{description}
+  \item[1. Prétraitement des données (binarisation et ACP) :]
+\end{description}
+
+On transforme chaque ligne de donnée pour créer un vecteur de plus de 200 dimensions. Dans ce vecteur, on retrouve des valeurs binaires. Les 208 premières dimensions représentent les itinéraires techniques (les 52 premières pour semer, les 52 suivantes pour planter, puis cueillir et enfin cueillir l’année suivante). Les dernières dimensions représentent les caractéristiques des itinéraires techniques. Par exemple, pour la caractéristique région, on va compter le nombre de régions différentes des itinéraires pour cette culture, et on va ensuite coder de façon binaire l’appartenance de chaque itinéraire à chaque région.
+On réalise ensuite une ACP sur ces vecteurs de données, afin de projeter les itinéraires techniques dans un espace en 2 dimensions, à l’aide de la librairie Scikit-learn.
+
+\begin{description}
+  \item[2. Clustering :]
+\end{description}
+
+On utilise ensuite une technique de clustering de type K-Means provenant de Scikit-learn pour regrouper les itinéraires techniques en clusters. Pour trouver la valeur du nombre de clusters, deux méthodes différentes combinées : la méthode du coude et la méthode de la silhouette.
+
+\begin{itemize}
+  \item La méthode du coude consiste à déterminer le nombre de clusters à partir duquel la variance ne se réduit plus significativement. Cela revient à chercher un coude dans un graphique en 2D représentant la somme des variances en fonction du nombre de clusters.
+  \item L'analyse de la silhouette peut être utilisée pour étudier la distance de séparation entre les clusters obtenus. Le tracé de la silhouette affiche une mesure de la proximité de chaque point d'un cluster par rapport aux points des clusters voisins et permet ainsi d'évaluer visuellement des paramètres tels que le nombre de clusters. Concrètement, on réalise un clustering pour toutes les valeurs possibles de nombre de clusters, et on choisit le nombre qui produit la valeur de silhouette la plus grande.
+\end{itemize}
+La valeur du nombre de clusters est alors la moyenne des valeurs obtenues par ces deux méthodes.
+
+
+\begin{description}
+  \item[3. Itemset mining :]
+\end{description}
+
+Pour les motifs, il faut rajouter une étape supplémentaire avant tout cela : la détermination des motifs fréquents clos à l’aide de l’algorithme LCM de la libraire Scikit-mine. Pour ce faire, nous avons transformé chaque ligne correspondant à chaque source en un itemset. On utilise alors l’algorithme de fouille de motifs avec une valeur de minsup définie par l’utilisateur. On obtient plusieurs itemsets en sortie, sur lesquels on effectue alors le prétraitement des données et le clustering.
+
+
+\section{Une application concrète aux résultats obtenus :\\recherche à facette}
+
+\subsection{Principe}
+
+Une fois que l’analyse des données du document Excel vers un autre document Excel était terminée, nous avons décidé de réaliser une application concrète exploitant les résultats obtenus. On est donc partis sur la recherche à facettes. Cela désigne une technique de recherche d’information qui consiste à filtrer les résultats dynamiquement en fonction des critères de l’utilisateur. On peut par exemple trouver des exemples de recherches à facettes sur des sites de vente en ligne, qui vont éviter de montrer certains articles s’ils ne respectent pas certains critères de prix, de couleur ou de marque définis par le client.
+
+Dans notre cas, en fonction des filtres choisis par l’utilisateur (\textit{Exemples : itinéraire bio, qui se plante en août, culture de plein champ…}), on lui affichera des itinéraires techniques correspondant à ses critères. Lorsque l’utilisateur choisit un filtre, les données doivent donc s’actualiser pour y correspondre. Les autres filtres proposés à l’utilisateur peuvent aussi changer, car on ne veut pas que l'utilisateur puisse filtrer sur une caractéristique qui n'est plus présente dans les données. Cette réalisation permettra à l’entreprise Elzeard de directement naviguer dans nos résultats d’une façon visuelle et plus synthétique que dans le grand document Excel.
+
+
+\subsection{Mode de réalisation}
+
+Avant de pouvoir exploiter les données, il fallait d’abord les importer. Il a donc fallu transformer le grand document Excel en un format un peu plus synthétique. Nous avons réalisé un document au format csv contenant toutes les données : les itinéraires techniques des sources et des motifs, ainsi que tous les centres de clusters. Il est toujours possible de savoir si la ligne que l’on regarde est une source ou un motif, et si c’est un centre de clusters ou non.
+
+\subsubsection{Outils utilisés}
+
+Au niveau de la réalisation en javascript, deux outils ont été principalement utilisés : Papaparse (\textit{https://www.papaparse.com}) et Datatable (\textit{https://datatables.net}). Papaparse est un outil qui permet de transformer un fichier CSV en une matrice. Nous avons choisi cet outil car il permet de transformer les données facilement afin de les rendre exploitables pour le deuxième outil, Datatable, qui permet de représenter proprement des tableaux. Nous avons donc transformé le fichier au format csv contenant l’intégralité des données à l’aide de Papaparse, puis nous l’affichons avec Datatable.
+
+\subsubsection{Organisation}
+
+La page de l’application est composée de deux parties : une partie dédiée au filtrage et une partie dédiée à l’affichage des résultats.
+\begin {itemize}
+\item Dans la \textbf{partie filtrage}, nous pouvons choisir la culture que l’on veut à l’aide d’un menu déroulant. Il y a ensuite 4 encadrés qui permettent de filtrer les données par rapport aux 4 caractéristiques différentes (mode de culture, région, saison, système agricole). Dans ces encadrés, il y a plusieurs cases à cocher (autant de cases que de choix possibles) pour filtrer les données. L’affichage évolue alors de façon dynamique. Par exemple, si l’on coche une case, d’autres cases peuvent disparaître s'il n’y a plus de données avec ces caractéristiques.
+\item Dans la partie \textbf{partie résultat}, il y a une table qui représente les données correspondant au filtrage. Il n’y a plus de couleurs mais des lettres qui symbolisent ces couleurs. (\textit{p} pour planter, \textit{s} pour semer, \textit{c} pour cueillir). Grâce à Datatable, les données sont présentées dans un tableau sur plusieurs pages. L’utilisateur peut alors choisir le nombre d’entrées par page, et il peut aussi choisir de trier les données selon une des variables.
+\end{itemize}
+De plus, nous avons implémenté une barre de navigation qui permet directement de passer d’une partie à l’autre en un clic.
+
+
+\subsection{Démonstration}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{page_web_avant.png}
+\captionsetup{justification=centering}
+\caption{Capture d'écran de l'application de recherche à facettes sans aucun filtre sélectionné}
+\end{figure}
+
+\begin {figure}[H]
+\centering
+\includegraphics[width=\linewidth]{page_web_apres.png}
+\captionsetup{justification=centering}
+\caption{Capture d'écran de l'application de recherche à facettes avec des filtres sélectionnés}
+\end{figure}
+
+
+\section*{Conclusion}
+
+Nous avons ainsi réussi à analyser les données et à créer une application concrète utilisant ces données par la suite. Ce projet a été enrichissant pour de nombreuses raisons. Il nous a tout d’abord permis de nous familiariser avec le travail en équipe autour d’un projet informatique, en utilisant des outils de travail coopératif tels que Git. Cela nous a également permis d'améliorer nos compétences en développement en Python et en applications web en Javascript. Un autre point fort est que nous avons travaillé sur un projet concret pour une entreprise, avec la possibilité d'une application réelle. Ce projet a également été instructif car nous avons pu mener un projet depuis la découverte de l’entreprise et des données qu’elle fournit jusqu’à la réalisation d’une application concrète, tout en découvrant le processus de réalisation d'un tel projet, avec des réunions régulières avec nos encadrants.
+
+Si nous avions disposé de plus de temps, nous aurions pu continuer à améliorer les fonctionnalités de la recherche à facettes. Nous avions par exemple l'idée d'afficher les critères de filtre dans l'ordre décroissant en fonction du nombre de lignes correspondants à chaque critère dans les données restantes. Cela permettrait à l'utilisateur de voir quelles sont les caractéristiques les plus présentes. Il serait également intéressant d'afficher le nombre de lignes correspondant à chaque filtre. Enfin, nous attendons encore des retours de l'entreprise sur l'application que nous avons développée.
+
+
+\bibliography{BiblioEP}
+
+
+\end{document}
+
+

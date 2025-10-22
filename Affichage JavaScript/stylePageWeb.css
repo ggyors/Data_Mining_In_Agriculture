@@ -1,0 +1,130 @@
+*{
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    list-style: none;
+}
+
+body {
+    background-color: #faf7f1;
+}
+
+nav{
+    background: lightgreen;
+    position: fixed;
+    width: 100%;
+    height: 70px;
+    top: -70px;
+    transition : 1s;
+}
+
+/* Style de base pour les boutons */
+.Btn-nav {
+    display: inline-block;
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: bold;
+
+    text-decoration: none;
+    border-radius: 10px;
+    color: #fff;
+    background-color: #4CAF50;
+    transition: background-color 0.3s ease;
+}
+
+/* Style au survol pour les boutons */
+.Btn-nav:hover {
+    background-color: #0fd917;
+}
+
+/* Style au clic pour les boutons */
+.Btn-nav:active {
+    background-color: #48bd55;
+}
+
+
+ul {
+    display: flex;
+    align-items: center;
+    justify-content : space-around;
+    padding: 0;
+}
+
+select{
+     margin: auto;
+     display: block;
+     font-size: 1.2em;
+}
+
+.intervalleMaxCulture{
+    margin-top: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+label {
+    display: block;
+    margin-bottom: 10px;
+}
+
+input[type="checkbox"] {
+    display: block;
+    margin-right: 5px;
+}
+
+.containerSaisonMode {
+    margin-top: 50px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.boxModeCulture{
+    width: 40%;
+    float: left;
+    border: 5px solid #245917;
+    border-radius: 30px;
+    box-sizing: border-box;
+    background-color: white;
+    padding: 20px;
+}
+
+.boxSaison {
+    width: 40%;
+    float: right;
+    border: 5px solid #245917;
+    border-radius: 30px;
+    box-sizing: border-box;
+    background-color: white;
+    padding: 20px;
+}
+
+.containerSystemeRegion{
+    margin-top: 70px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.boxRegion{
+    width: 40%;
+    float: left;
+    border: 5px solid #245917;
+    border-radius: 30px;
+    box-sizing: border-box;
+    background-color: white;
+    padding: 20px;
+}
+
+.boxSystemeAgricole {
+    width: 40%;
+    float: right;
+    border: 5px solid #245917;
+    border-radius: 30px;
+    box-sizing: border-box;
+    background-color: white;
+    padding: 20px;
+}
+
+#tbl-data{
+    margin-top: 200px;
+}

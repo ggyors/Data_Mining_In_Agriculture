@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="fr" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fouille de données pour l’agriculture &mdash; Documentation Fouille de données agriculture </title>
+      <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/sphinx_highlight.js"></script>
+        <script src="_static/translations.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Recherche" href="search.html" />
+    <link rel="next" title="Liste des fichiers" href="src.html" />
+    <link rel="prev" title="Welcome to Fouille de données agriculture’s documentation!" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Fouille de données agriculture
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Rechercher docs" aria-label="Rechercher docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Fouille de données pour l’agriculture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#explication-du-fonctionnement">Explication du fonctionnement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#auteurs">Auteurs</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="#guide-dutilisation">Guide d’utilisation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#prerequis">Prérequis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#utilisation">Utilisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#explication-des-parametres">Explication des paramètres</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#organisation-des-fichiers">Organisation des fichiers</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#modifications-apportees-au-fichier-excel-dentree-fourni-par-lentreprise">Modifications apportées au fichier excel d’entrée fourni par l’entreprise</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="src.html">Liste des fichiers</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Fouille de données agriculture</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Fouille de données pour l’agriculture</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/README.md.txt" rel="nofollow"> Afficher la source de la page</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="fouille-de-donnees-pour-lagriculture">
+<h1>Fouille de données pour l’agriculture<a class="headerlink" href="#fouille-de-donnees-pour-lagriculture" title="Lien permanent vers cette rubrique"></a></h1>
+<p>Ce projet a pour but de déterminer les meilleurs intervalles pour planter, cueillir et semer différentes cultures, à
+partir des données présentes dans un fichier Excel. Ces données sont issues de l’entreprise <em>Elzeard</em>.
+On utilise des méthodes de fouilles de données (item-set mining, clustering, etc.) pour trouver des motifs dans les données
+et les rassembler en groupes (clusters) afin de déterminer les meilleurs intervalles pour planter, cueillir et semer en fonction
+des différents paramètres.</p>
+<section id="explication-du-fonctionnement">
+<h2>Explication du fonctionnement<a class="headerlink" href="#explication-du-fonctionnement" title="Lien permanent vers cette rubrique"></a></h2>
+<p>Le programme prend en entrée un fichier Excel contenant les données de l’entreprise et renvoie un autre fichier Excel.
+Ce fichier Excel contient les résultats de l’analyse des données. Une fenêtre graphique peut aussi s’afficher.</p>
+<p>Le résultat se sépare en deux parties: les sources et les motifs.</p>
+<ol class="simple">
+<li><p>Les sources : Ce sont les données brutes du fichier Excel d’entrée.
+Elles sont regroupées en clusters. Chaque cluster contient des sources qui ont des valeurs similaires pour les différents
+paramètres (période de plantation, récolte, etc.). Un ligne representative du centre du cluster est affichée en haut du cluster.</p></li>
+<li><p>Les motifs : Ce sont des motifs fréquents qui ont été trouvés dans les données. On retrouve la même représentation en
+clusters que pour les sources. On retrouve en plus de cela</p></li>
+</ol>
+<p>Pour tous ces clusters, on peut aussi choisir d’afficher un graphique qui représente les différents clusters dans un espace
+en 2 dimensions.</p>
+<p>De manière plus technique, voilà comment le programme fonctionne globalement :
+0 : Détermination des motifs fréquents clos à l’aide de l’algorithme FP-Close de skmine.
+1 : Création de vecteurs d’environ 200 dimensions à partir des données.
+2 : Réalisation d’une ACP pour projeter les vecteurs dans un espace en 2 dimensions.
+3 : Utilisation d’une technique de clustering de type kmeans provenant de sklearn pour regrouper les vecteurs en clusters.</p>
+</section>
+<section id="auteurs">
+<h2>Auteurs<a class="headerlink" href="#auteurs" title="Lien permanent vers cette rubrique"></a></h2>
+<ul class="simple">
+<li><p>Valentin CHEREL</p></li>
+<li><p>Nolhan DUMOULIN</p></li>
+<li><p>Minh VU</p></li>
+<li><p>Gabriel GYORS</p></li>
+</ul>
+</section>
+</section>
+<section id="guide-dutilisation">
+<h1>Guide d’utilisation<a class="headerlink" href="#guide-dutilisation" title="Lien permanent vers cette rubrique"></a></h1>
+<section id="prerequis">
+<h2>Prérequis<a class="headerlink" href="#prerequis" title="Lien permanent vers cette rubrique"></a></h2>
+<ul class="simple">
+<li><p>Python 3.10 + (https://www.python.org/downloads/)</p></li>
+</ul>
+<p>Plusieurs librairies sont nécessaires pour faire fonctionner le programme.
+On peut utiliser pip pour les installer (https://pip.pypa.io/en/stable/installing/).
+Après avoir installé pip, il faut exécuter les commandes suivantes dans un terminal :</p>
+<ul class="simple">
+<li><p>pip install numpy</p></li>
+<li><p>pip install matplotlib</p></li>
+<li><p>pip install openpyxl</p></li>
+<li><p>pip install -U scikit-learn</p></li>
+<li><p>pip install scikit-mine</p></li>
+<li><p>pip install spmf</p></li>
+<li><p>pip install kneed</p></li>
+</ul>
+</section>
+<section id="utilisation">
+<h2>Utilisation<a class="headerlink" href="#utilisation" title="Lien permanent vers cette rubrique"></a></h2>
+<ul class="simple">
+<li><p>Dans le programme principal, il faut modifier les constantes pour les adapter aux besoins puis exécuter le programme.
+Ces constantes se trouvent de la ligne 21 à la ligne 36.</p></li>
+<li><p>L’avancement du programme est affiché dans la console et le résultat est enregistré dans le fichier Excel sélectionné.
+Pour voir les résultats, il faut fermer le fichier Excel puis le rouvrir.</p></li>
+</ul>
+</section>
+<section id="explication-des-parametres">
+<h2>Explication des paramètres<a class="headerlink" href="#explication-des-parametres" title="Lien permanent vers cette rubrique"></a></h2>
+<ul class="simple">
+<li><p><em>excel_in</em> : Le chemin vers le fichier Excel d’entrée.</p></li>
+<li><p><em>excel_out</em> : Le chemin vers le fichier Excel de sortie.
+Ces deux paramètres n’ont pas besoin d’être modifié si l’organisation des fichiers n’est pas modifiée.</p></li>
+<li><p><em>num_culture</em> : Le numéro de la première culture à traiter. Attention, le numéro de la première culture est 0.</p></li>
+<li><p><em>nb_culture</em> : Le nombre de cultures à traiter en partant de la culture numéro num_culture.
+On peut mettre nb_culture plus grand que le nombre de cultures restantes pour traiter toutes les cultures restantes.</p></li>
+<li><p><em>choisir_nb_clusters_sources</em> : Si True, on choisit le nombre de clusters pour les sources, sinon, un nombre « optimal » est choisi.</p></li>
+<li><p><em>nb_clusters_sources</em> : Le nombre de clusters pour les sources si choisir_nb_clusters_sources est à True.</p></li>
+<li><p><em>choisir_nb_clusters_motifs</em> : Si True, on choisit le nombre de clusters pour les motifs, sinon, un nombre « optimal » est choisi.
+Attention, cela peut être assez long.</p></li>
+<li><p><em>nb_clusters_motifs</em> : Le nombre de clusters pour les motifs si choisir_nb_clusters_motifs est à True.</p></li>
+<li><p><em>tri_sources</em> : Si ce paramètre vaut « distance », on trie les sources par distance au centre du cluster, si le paramètre
+vaut « numero », on trie par numéro de ligne.</p></li>
+<li><p><em>tri_motifs</em> : Si ce paramètre vaut « distance », on trie les motifs par distance au centre du cluster, si le paramètre
+vaut « support », on trie par support décroissant. (le support est le nombre d’occurence du motif dans les données)</p></li>
+<li><p><em>afficher_clusters_sources</em> : Si True, on affiche les clusters des sources dans une fenêtre graphique, sinon, on ne les affiche pas.</p></li>
+<li><p><em>afficher_clusters_motifs</em> : Si True, on affiche les clusters des motifs dans une fenêtre graphique, sinon, on ne les affiche pas.</p></li>
+<li><p><em>minsup</em> : La valeur de minsup pour la recherche d’itemset clos. Cela correspond au support minimal. Plus la valeur est
+grande, plus le nombre de motifs obtenu sera petit.</p></li>
+<li><p><em>motif_gradient</em> : Si True, on colorie le motif du centre du cluster avec un gradient de couleur, sinon, la couleur est fixe.</p></li>
+<li><p><em>clarte_gradient</em> : La clarté de ce gradient. Plus la valeur est proche de 0, plus la couleur est claire, plus la valeur
+est proche de 1, plus la couleur est foncée.</p></li>
+<li><p><em>affichage_complique</em> : Si True, on affiche les sources et intitulés des motifs en utilisant de l’itemset mining avec SPMF,
+sinon, une methode plus simple est utilisée. Cela permet de rendre l’exécution plus rapide mais les résultats sont moins
+précis.</p></li>
+</ul>
+</section>
+<section id="organisation-des-fichiers">
+<h2>Organisation des fichiers<a class="headerlink" href="#organisation-des-fichiers" title="Lien permanent vers cette rubrique"></a></h2>
+<ul class="simple">
+<li><p>main.py : Le programme principal</p></li>
+<li><p>constantes.py : Les constantes</p></li>
+<li><p>variables.py : Les variables globales</p></li>
+<li><p>structures.py : Les structures de données et les fonctions associées à leur initialisation</p></li>
+<li><p>outils.py : Les petites fonctions utiles</p></li>
+<li><p>traitement_sources.py : Les fonctions de traitement pour les sources</p></li>
+<li><p>traitement_motifs.py : Les fonctions de traitement pour les motifs</p></li>
+<li><p>affichage_sources.py : Les fonctions liées à l’affichage des sources</p></li>
+<li><p>affichage_motifs.py : Les fonctions liées à l’affichage des motifs</p></li>
+<li><p>divers.py : Le reste des fonctions</p></li>
+</ul>
+<section id="modifications-apportees-au-fichier-excel-dentree-fourni-par-lentreprise">
+<h3>Modifications apportées au fichier excel d’entrée fourni par l’entreprise<a class="headerlink" href="#modifications-apportees-au-fichier-excel-dentree-fourni-par-lentreprise" title="Lien permanent vers cette rubrique"></a></h3>
+<ul class="simple">
+<li><p>Aux lignes 347, 375 et 399, les cases contenant N+1 ont été remplacées par plusieurs cases contenant ’+’.</p></li>
+<li><p>À la culture 1005, les cases vides ont été remplacés par na.</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
+        <a href="index.html" class="btn btn-neutral float-left" title="Welcome to Fouille de données agriculture’s documentation!" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+        <a href="src.html" class="btn btn-neutral float-right" title="Liste des fichiers" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Valentin CHEREL, Minh VU, Gabriel GYORS, Nolhan DUMOULIN.</p>
+  </div>
+
+  Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thème</a>
+    fourni par <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
